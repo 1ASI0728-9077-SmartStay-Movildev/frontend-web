@@ -6,6 +6,7 @@ import { validScene } from '../../domain/room-scene.js';
 import { AccommodationsApi } from '../../infrastructure/accommodations-api.js';
 import { useRequest } from '../../../shared/application/use-request.js';
 import { useFormat } from '../../../shared/application/use-format.js';
+import RoomOffer from '../../../shared/presentation/components/room-offer.vue';
 import RequestState from '../../../shared/presentation/components/request-state.vue';
 
 const RoomViewer = defineAsyncComponent(() => import('../components/room-viewer.vue'));
@@ -16,6 +17,8 @@ const catalog = useRequest(), scene = useRequest(), tour = useRequest();
 const roomId = ref(route.params.roomId || ''), tab = ref('scene');
 const rooms = computed(() => catalog.data.value?.filter(room => room.hasVr || room.tourPath) || []);
 const selectedRoom = computed(() => catalog.data.value?.find(room => String(room.roomId) === String(route.params.roomId)));
+const hasScene = computed(() => selectedRoom.value?.hasVr !== false);
+const hasTour = computed(() => !selectedRoom.value || !!selectedRoom.value.tourPath);
 const sceneReady = computed(() => validScene(scene.data.value));
 const selectedId = computed(() => route.params.roomId);
 function choose() { if (roomId.value) router.push({ name: 'exploreRoom', params: { roomId: roomId.value } }); }
@@ -23,9 +26,11 @@ function loadTour() {
   tab.value = 'tour';
   if (!tour.data.value && !tour.loading.value) tour.run(() => api.tour(selectedId.value));
 }
-onMounted(() => {
-  catalog.run(() => api.search({}));
-  if (selectedId.value) scene.run(() => api.vr(selectedId.value));
+onMounted(async () => {
+  await catalog.run(() => api.search({}));
+  if (!selectedId.value || tab.value === 'tour') return;
+  if (hasScene.value) scene.run(() => api.vr(selectedId.value));
+  else if (hasTour.value) loadTour();
 });
 </script>
 <template>
@@ -43,24 +48,27 @@ onMounted(() => {
     <template v-if="selectedId">
       <div class="heading"><h2>{{ selectedRoom?.hotelName || t('rooms.rooms') }} · #{{ selectedId }}</h2>
         <div class="viewer-tabs" role="group" :aria-label="t('explore.viewMode')">
-          <button class="secondary" :aria-pressed="tab === 'scene'" @click="tab = 'scene'">{{ t('explore.room3d') }}</button>
-          <button class="secondary" :aria-pressed="tab === 'tour'" @click="loadTour">{{ t('explore.tour') }}</button>
+          <button class="secondary" :disabled="!hasScene" :aria-pressed="tab === 'scene'" @click="tab = 'scene'">{{ t('explore.room3d') }}</button>
+          <button class="secondary" :disabled="!hasTour" :aria-pressed="tab === 'tour'" @click="loadTour">{{ t('explore.tour') }}</button>
         </div>
       </div>
-      <div v-if="tab === 'scene'" class="card">
-        <request-state :loading="scene.loading.value" :error="scene.error.value" />
-        <template v-if="sceneReady && !scene.loading.value && !scene.error.value">
-          <div class="room-facts"><span>{{ number(scene.data.value.room.areaM2) }} m²</span><span>{{ number(scene.data.value.room.widthM) }} × {{ number(scene.data.value.room.lengthM) }} m</span><span>{{ t('explore.height') }}: {{ number(scene.data.value.room.heightM) }} m</span></div>
-          <room-viewer :scene-data="scene.data.value" />
-          <div class="room-facts"><span v-for="panel in scene.data.value.panels" :key="panel.id">{{ panel.title }}: {{ panel.text }}</span></div>
-        </template>
-        <p v-if="scene.data.value && !sceneReady && !scene.loading.value" class="notice error" role="alert">{{ t('explore.invalidScene') }}</p>
-        <button v-if="scene.error.value" class="secondary" @click="scene.run(() => api.vr(selectedId))">{{ t('common.refresh') }}</button>
-      </div>
-      <div v-else class="card">
-        <request-state :loading="tour.loading.value" :error="tour.error.value" />
-        <panorama-viewer v-if="tour.data.value && !tour.error.value && !tour.loading.value" :tour="tour.data.value" />
-        <button v-if="tour.error.value" class="secondary" @click="loadTour">{{ t('common.refresh') }}</button>
+      <div class="explore-showroom">
+        <div v-if="tab === 'scene'" class="card showroom-stage">
+          <request-state :loading="scene.loading.value" :error="scene.error.value" />
+          <template v-if="sceneReady && !scene.loading.value && !scene.error.value">
+            <div class="room-facts"><span>{{ number(scene.data.value.room.areaM2) }} m²</span><span>{{ number(scene.data.value.room.widthM) }} × {{ number(scene.data.value.room.lengthM) }} m</span><span>{{ t('explore.height') }}: {{ number(scene.data.value.room.heightM) }} m</span></div>
+            <room-viewer :scene-data="scene.data.value" />
+            <div class="room-facts"><span v-for="panel in scene.data.value.panels" :key="panel.id">{{ panel.title }}: {{ panel.text }}</span></div>
+          </template>
+          <p v-if="scene.data.value && !sceneReady && !scene.loading.value" class="notice error" role="alert">{{ t('explore.invalidScene') }}</p>
+          <button v-if="scene.error.value" class="secondary" @click="scene.run(() => api.vr(selectedId))">{{ t('common.refresh') }}</button>
+        </div>
+        <div v-else class="card showroom-stage">
+          <request-state :loading="tour.loading.value" :error="tour.error.value" />
+          <panorama-viewer v-if="tour.data.value && !tour.error.value && !tour.loading.value" :tour="tour.data.value" />
+          <button v-if="tour.error.value" class="secondary" @click="loadTour">{{ t('common.refresh') }}</button>
+        </div>
+        <room-offer v-if="selectedRoom" :room="selectedRoom" :show-explore="false" />
       </div>
     </template>
     <div v-else class="cards">
