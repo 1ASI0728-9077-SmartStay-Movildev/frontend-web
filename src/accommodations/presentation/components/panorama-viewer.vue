@@ -1,13 +1,14 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ViewerFullscreen from './viewer-fullscreen.vue';
 import * as THREE from 'three';
 import { createStage } from '../graphics/viewer-stage.js';
 import { panoramaUrl } from '../../domain/room-scene.js';
 
 const props = defineProps({ tour: { type: Object, required: true } });
 const { t } = useI18n();
-const host = ref(null), loading = ref(false), error = ref(''), selected = ref('');
+const shell = ref(null), host = ref(null), loading = ref(false), error = ref(''), selected = ref('');
 const node = computed(() => props.tour.nodes?.find(item => item.id === selected.value));
 let stage, sphere, request = 0, disposed = false;
 const origin = new URL(import.meta.env.VITE_MOVILDEV_API_URL).origin;
@@ -60,7 +61,7 @@ onMounted(() => {
 onBeforeUnmount(() => { disposed = true; request++; stage?.dispose(); });
 </script>
 <template>
-  <div class="viewer-shell">
+  <div ref="shell" class="viewer-shell">
     <div class="viewer-toolbar">
       <span class="tech-badge">360°</span>
       <label for="tour-node">{{ t('explore.location') }}</label>
@@ -70,6 +71,7 @@ onBeforeUnmount(() => { disposed = true; request++; stage?.dispose(); });
       <button class="secondary" :disabled="!!error || loading" :aria-label="t('explore.zoomIn')" @click="zoom(-10)">+</button>
       <button class="secondary" :disabled="!!error || loading" :aria-label="t('explore.zoomOut')" @click="zoom(10)">−</button>
       <button class="secondary" :disabled="!!error || loading" @click="reset">{{ t('explore.reset') }}</button>
+      <viewer-fullscreen :target="error ? null : shell" />
     </div>
     <p v-if="loading" role="status" class="notice">{{ t('common.loading') }}</p>
     <div v-if="error" class="notice error" role="alert">

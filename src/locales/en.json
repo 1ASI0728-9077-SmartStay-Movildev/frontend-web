@@ -1,5 +1,6 @@
 {
   "nav": {
+    "register": "Sign up",
     "home": "Home",
     "catalog": "Catalog",
     "bookings": "My bookings",
@@ -35,6 +36,12 @@
     "send": "Send"
   },
   "auth": {
+    "register": "Sign up",
+    "registerDescription": "Create a guest account to book with SmartStay.",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "The passwords must match.",
+    "registerSuccess": "Your guest account is ready. You can now sign in.",
+    "registerConflict": "An account with that username already exists.",
     "logout": "Sign out",
     "description": "Sign in with your SmartStay username.",
     "expired": "Your session has expired or is no longer valid. Please sign in again.",
@@ -156,6 +163,13 @@
     "conversation": "Conversation",
     "clear": "New conversation",
     "welcome": "Find your next stay",
+    "prompts": {
+      "forTwo": "Find a room for two",
+      "budget": "Recommend a room within my budget",
+      "amenities": "Which rooms have the best amenities?",
+      "explore": "I want to explore a room in 3D",
+      "plan": "Help me plan my stay"
+    },
     "suggestion": "Choose your dates and budget, then ask for a room for your trip.",
     "you": "You",
     "thinking": "Finding recommendations…",
@@ -190,6 +204,9 @@
     "tour": "360° tour",
     "viewMode": "Tour type",
     "walls": "Show walls",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "fullscreenError": "Fullscreen could not be opened.",
     "reset": "Reset view",
     "controls": "Drag to rotate. Use the wheel or pinch to zoom; right-drag or use two fingers to pan. You can also focus the viewer and use arrow keys.",
     "schematic": "Schematic representation based on the accommodation's dimensions and layout. Viewer finishes are illustrative.",

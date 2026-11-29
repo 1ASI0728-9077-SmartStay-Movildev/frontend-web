@@ -1,5 +1,6 @@
 {
   "nav": {
+    "register": "Crear cuenta",
     "home": "Inicio",
     "catalog": "Catálogo",
     "bookings": "Mis reservas",
@@ -35,6 +36,12 @@
     "send": "Enviar"
   },
   "auth": {
+    "register": "Crear cuenta",
+    "registerDescription": "Crea tu cuenta de huésped para reservar en SmartStay.",
+    "confirmPassword": "Confirma la contraseña",
+    "passwordMismatch": "Las contraseñas deben coincidir.",
+    "registerSuccess": "Tu cuenta de huésped está lista. Ya puedes iniciar sesión.",
+    "registerConflict": "Ya existe una cuenta con ese nombre de usuario.",
     "logout": "Cerrar sesión",
     "description": "Ingresa con tu usuario de SmartStay.",
     "expired": "Tu sesión venció o dejó de ser válida. Inicia sesión de nuevo.",
@@ -156,6 +163,13 @@
     "conversation": "Conversación",
     "clear": "Nueva conversación",
     "welcome": "Encuentra tu próxima estancia",
+    "prompts": {
+      "forTwo": "Encuentra una habitación para dos personas",
+      "budget": "Recomiéndame una habitación según mi presupuesto",
+      "amenities": "¿Qué habitaciones tienen mejores servicios?",
+      "explore": "Quiero explorar una habitación en 3D",
+      "plan": "Ayúdame a planificar mi estancia"
+    },
     "suggestion": "Elige tus fechas y presupuesto, y pregunta por una habitación para tu viaje.",
     "you": "Tú",
     "thinking": "Buscando recomendaciones…",
@@ -190,6 +204,9 @@
     "tour": "Recorrido 360°",
     "viewMode": "Tipo de recorrido",
     "walls": "Ver paredes",
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
+    "fullscreenError": "No se pudo abrir la pantalla completa.",
     "reset": "Restablecer vista",
     "controls": "Arrastra para rotar. Usa la rueda o dos dedos para acercar; arrastra con el botón derecho o dos dedos para desplazar. También puedes enfocar el visor y usar las flechas.",
     "schematic": "Representación esquemática basada en las dimensiones y distribución del alojamiento. Los acabados del visor son ilustrativos.",
