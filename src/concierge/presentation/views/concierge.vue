@@ -10,6 +10,7 @@ import RoomOffer from '../../../shared/presentation/components/room-offer.vue';
 const { t } = useI18n(), api = new ConciergeApi();
 const { loading, error, run } = useRequest();
 const form = reactive({ checkIn: '', checkOut: '', guests: 2, district: '', budgetTotal: 0 });
+const suggestions = ['forTwo', 'budget', 'amenities', 'explore', 'plan'];
 const message = ref(''), invalid = ref(false), exchanges = ref([]), thread = ref(null), composer = ref(null);
 async function scrollToLatest() {
   await nextTick();
@@ -30,6 +31,15 @@ async function send() {
   else turn.failed = true;
   await scrollToLatest();
   composer.value?.focus();
+}
+function chooseSuggestion(key) {
+  message.value = t('concierge.prompts.' + key);
+  composer.value?.focus();
+}
+function handleEnter(event) {
+  if (event.shiftKey || event.isComposing) return;
+  event.preventDefault();
+  if (!loading.value && message.value.trim()) event.target.form.requestSubmit();
 }
 function recover(turn) {
   message.value = turn.message;
@@ -61,6 +71,11 @@ function clear() { if (!loading.value) { exchanges.value = []; error.value = nul
         <div ref="thread" class="chat-thread" role="log" :aria-label="t('concierge.conversation')" aria-live="polite" :aria-busy="loading">
           <div v-if="!exchanges.length" class="chat-welcome">
             <i class="pi pi-sparkles" aria-hidden="true" /><h3>{{ t('concierge.welcome') }}</h3><p>{{ t('concierge.suggestion') }}</p>
+            <div class="chat-suggestions">
+              <button v-for="key in suggestions" :key="key" type="button" class="secondary" @click="chooseSuggestion(key)">
+                {{ t('concierge.prompts.' + key) }}
+              </button>
+            </div>
           </div>
           <article v-for="turn in exchanges" :key="turn.id" class="chat-turn">
             <div class="chat-bubble user-bubble"><strong>{{ t('concierge.you') }}</strong><p>{{ turn.message }}</p></div>
@@ -81,7 +96,7 @@ function clear() { if (!loading.value) { exchanges.value = []; error.value = nul
         <request-state :error="error" />
         <form id="concierge-chat" class="chat-composer" @submit.prevent="send">
           <label for="message">{{ t('fields.message') }}</label>
-          <textarea id="message" ref="composer" v-model="message" required maxlength="500" :placeholder="t('concierge.placeholder')" :disabled="loading" />
+          <textarea id="message" ref="composer" v-model="message" required maxlength="500" @keydown.enter="handleEnter" :placeholder="t('concierge.placeholder')" :disabled="loading" />
           <div class="composer-actions"><small>{{ message.length }}/500</small><button :disabled="loading || !message.trim()">{{ t(loading ? 'concierge.thinking' : 'common.send') }} <i class="pi pi-send" aria-hidden="true" /></button></div>
           <p v-if="invalid" role="alert" class="notice error">{{ t('validation.concierge') }}</p>
         </form>

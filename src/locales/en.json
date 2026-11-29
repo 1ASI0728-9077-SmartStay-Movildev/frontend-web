@@ -156,6 +156,13 @@
     "conversation": "Conversation",
     "clear": "New conversation",
     "welcome": "Find your next stay",
+    "prompts": {
+      "forTwo": "Find a room for two",
+      "budget": "Recommend a room within my budget",
+      "amenities": "Which rooms have the best amenities?",
+      "explore": "I want to explore a room in 3D",
+      "plan": "Help me plan my stay"
+    },
     "suggestion": "Choose your dates and budget, then ask for a room for your trip.",
     "you": "You",
     "thinking": "Finding recommendations…",

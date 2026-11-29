@@ -1392,3 +1392,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Concierge chat */
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+}
+.chat-suggestions button { font-size: .875rem; }
+
+.chat-bubble[role="status"]::after {
+  content: "";
+  display: inline-block;
+  width: .6rem;
+  height: .6rem;
+  margin-inline-start: .55rem;
+  border: 2px solid #4e7784;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-page { --feature-easing: cubic-bezier(.2,.68,.24,1); }
+  .chat-bubble, .chat-welcome { animation: feature-enter .32s var(--feature-easing) both; }
+  .chat-suggestions button {
+    transition: transform .2s var(--feature-easing), box-shadow .2s var(--feature-easing),
+      color .2s var(--feature-easing), background-color .2s var(--feature-easing);
+  }
+  .chat-suggestions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px #10243c14;
+  }
+  .chat-bubble[role="status"]::after { animation: feature-spin .8s linear infinite; }
+}
+@keyframes feature-spin { to { transform: rotate(360deg); } }

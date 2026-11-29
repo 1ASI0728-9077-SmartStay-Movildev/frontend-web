@@ -156,6 +156,13 @@
     "conversation": "Conversación",
     "clear": "Nueva conversación",
     "welcome": "Encuentra tu próxima estancia",
+    "prompts": {
+      "forTwo": "Encuentra una habitación para dos personas",
+      "budget": "Recomiéndame una habitación según mi presupuesto",
+      "amenities": "¿Qué habitaciones tienen mejores servicios?",
+      "explore": "Quiero explorar una habitación en 3D",
+      "plan": "Ayúdame a planificar mi estancia"
+    },
     "suggestion": "Elige tus fechas y presupuesto, y pregunta por una habitación para tu viaje.",
     "you": "Tú",
     "thinking": "Buscando recomendaciones…",
