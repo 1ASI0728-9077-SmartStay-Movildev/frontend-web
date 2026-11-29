@@ -132,3 +132,4 @@ Usar datos de prueba rellena un número válido, titular de ejemplo, vencimiento
 - Catálogo en una página nueva: comprobado que no descarga Three.js. No se crearon pagos ni reservas reales.
 
 Archivos de esta ampliación: `src/accommodations/domain/room-scene.js`, componentes y gráficos del visor, vista `explore.vue` y API de alojamientos; `src/concierge/domain/chat-message.js` y su vista; dominio y vista de pagos; router, navegación, tarjetas, inicio, locales, estilos, pruebas, package.json y package-lock.json. Se respetó la URL actual del usuario en .env.development.
+
