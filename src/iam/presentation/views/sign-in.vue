@@ -31,6 +31,6 @@ async function submit() {
       <request-state v-else :error="store.error" />
       <button type="submit" :disabled="store.loading">{{ t(store.loading ? 'common.loading' : 'nav.login') }}</button>
     </form>
-    <div class="toolbar"><router-link to="/catalog">{{ t('nav.catalog') }}</router-link><router-link to="/concierge">{{ t('nav.concierge') }}</router-link></div>
+    <div class="toolbar"><router-link :to="{ name: 'register' }">{{ t('auth.register') }}</router-link><router-link to="/catalog">{{ t('nav.catalog') }}</router-link><router-link to="/concierge">{{ t('nav.concierge') }}</router-link></div>
   </section>
 </template>
