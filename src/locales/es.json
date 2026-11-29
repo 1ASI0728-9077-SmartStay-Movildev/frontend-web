@@ -1,5 +1,6 @@
 {
   "nav": {
+    "register": "Crear cuenta",
     "home": "Inicio",
     "catalog": "Catálogo",
     "bookings": "Mis reservas",
@@ -35,6 +36,12 @@
     "send": "Enviar"
   },
   "auth": {
+    "register": "Crear cuenta",
+    "registerDescription": "Crea tu cuenta de huésped para reservar en SmartStay.",
+    "confirmPassword": "Confirma la contraseña",
+    "passwordMismatch": "Las contraseñas deben coincidir.",
+    "registerSuccess": "Tu cuenta de huésped está lista. Ya puedes iniciar sesión.",
+    "registerConflict": "Ya existe una cuenta con ese nombre de usuario.",
     "logout": "Cerrar sesión",
     "description": "Ingresa con tu usuario de SmartStay.",
     "expired": "Tu sesión venció o dejó de ser válida. Inicia sesión de nuevo.",

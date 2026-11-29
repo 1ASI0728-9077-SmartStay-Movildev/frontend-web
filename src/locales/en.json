@@ -1,5 +1,6 @@
 {
   "nav": {
+    "register": "Sign up",
     "home": "Home",
     "catalog": "Catalog",
     "bookings": "My bookings",
@@ -35,6 +36,12 @@
     "send": "Send"
   },
   "auth": {
+    "register": "Sign up",
+    "registerDescription": "Create a guest account to book with SmartStay.",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "The passwords must match.",
+    "registerSuccess": "Your guest account is ready. You can now sign in.",
+    "registerConflict": "An account with that username already exists.",
     "logout": "Sign out",
     "description": "Sign in with your SmartStay username.",
     "expired": "Your session has expired or is no longer valid. Please sign in again.",
