@@ -198,6 +198,19 @@
     "inactive": "Inactive"
   },
   "explore": {
+    "orbit": "Overview",
+    "walk": "First person",
+    "enterXR": "Enter VR headset mode",
+    "exitXR": "Exit VR",
+    "xrError": "The WebXR session could not be started or ended.",
+    "walkHelp": "Drag to look. Use W, A, S, D or the buttons to walk. With the viewer focused, use the arrow keys to look around.",
+    "illustrativeTour": "Illustrative virtual tour generated from the recorded room layout.",
+    "move": {
+      "left": "Walk left",
+      "forward": "Walk forward",
+      "back": "Walk back",
+      "right": "Walk right"
+    },
     "description": "Discover room layouts in 3D and explore their available panoramic tours.",
     "selectRoom": "Choose a room",
     "room3d": "3D room",

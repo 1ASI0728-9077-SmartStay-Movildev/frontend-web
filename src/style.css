@@ -1426,3 +1426,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .chat-bubble[role="status"]::after { animation: feature-spin .8s linear infinite; }
 }
 @keyframes feature-spin { to { transform: rotate(360deg); } }
+
+.panorama-stage { position: relative; }
+.tour-hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  color: #fff;
+  background: #10263bea;
+  border-color: #ebbd8c;
+  text-wrap: balance;
+}
+.tour-hotspot span { color: #ffd1a1; }
+.walk-controls { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
+.walk-controls button { min-width: 44px; min-height: 44px; }
+.viewer-toolbar button[aria-pressed="true"] { background: #314d67; color: white; }
+.viewer-shell:fullscreen .panorama-stage { flex: 1; min-height: 220px; }
+.viewer-shell:fullscreen .panorama-stage .scene-host { height: 100%; }

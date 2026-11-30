@@ -28,6 +28,7 @@ export function createStage(host, { panorama = false, onLost } = {}) {
     renderer.render(scene, camera);
   }
   function resize() {
+    if (renderer.xr.isPresenting) return;
     const width = Math.max(host.clientWidth, 1), height = Math.max(host.clientHeight, 1);
     renderer.setSize(width, height);
     camera.aspect = width / height;

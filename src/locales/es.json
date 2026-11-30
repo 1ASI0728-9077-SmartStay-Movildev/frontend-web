@@ -198,6 +198,19 @@
     "inactive": "Inactivo"
   },
   "explore": {
+    "orbit": "Vista general",
+    "walk": "Primera persona",
+    "enterXR": "Entrar con visor VR",
+    "exitXR": "Salir de VR",
+    "xrError": "No fue posible iniciar o cerrar la sesión WebXR.",
+    "walkHelp": "Arrastra para mirar. Usa W, A, S, D o los botones para caminar. Con el visor enfocado, usa las flechas para orientar la cámara.",
+    "illustrativeTour": "Recorrido virtual ilustrativo generado a partir de la distribución registrada.",
+    "move": {
+      "left": "Caminar a la izquierda",
+      "forward": "Caminar hacia delante",
+      "back": "Caminar hacia atrás",
+      "right": "Caminar a la derecha"
+    },
     "description": "Descubre la distribución de las habitaciones en 3D y recorre sus panorámicas disponibles.",
     "selectRoom": "Elige una habitación",
     "room3d": "Habitación 3D",
