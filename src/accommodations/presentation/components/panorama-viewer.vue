@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { attachRoomModel } from '../graphics/room-model.js';
 import ViewerFullscreen from './viewer-fullscreen.vue';
 import * as THREE from 'three';
 import { buildRoom, updateCutaway } from '../graphics/room-scene.js';
@@ -9,6 +10,7 @@ import { panoramaUrl } from '../../domain/room-scene.js';
 
 const props = defineProps({ tour: { type: Object, required: true }, sceneData: Object });
 const { t } = useI18n();
+const modelError = ref(false);
 const shell = ref(null), host = ref(null), loading = ref(false), error = ref(''), selected = ref('');
 const rendered = props.tour.source === 'rendered-layout';
 const hotspots = ref([]);
@@ -74,7 +76,8 @@ function reset() {
     stage.camera.position.set(view.x, view.y, view.z);
     stage.controls.target.set(view.x - Math.sin(yaw) * .01, view.y, view.z - Math.cos(yaw) * .01);
   } else {
-    stage.camera.position.set(0, 0, .01);
+    const yaw = THREE.MathUtils.degToRad(view?.yawDeg ?? 0);
+    stage.camera.position.set(Math.sin(yaw) * .01, 0, Math.cos(yaw) * .01);
     stage.controls.target.set(0, 0, 0);
   }
   stage.camera.fov = 70;
@@ -108,6 +111,7 @@ onMounted(() => {
     if (rendered) {
       const walls = buildRoom(stage.scene, props.sceneData);
       updateCutaway(walls, stage.camera, true);
+      attachRoomModel(stage, props.sceneData, () => disposed).catch(() => { if (!disposed) modelError.value = true; });
     }
     stage.beforeRender = projectHotspots;
     stage.resize();
@@ -136,6 +140,7 @@ onBeforeUnmount(() => { disposed = true; request++; transition?.cancel(); stage?
       <button v-if="error === 'textureError'" class="secondary" @click="load(selected)">{{ t('common.refresh') }}</button>
     </div>
     <p v-if="rendered" class="viewer-help">{{ t('explore.illustrativeTour') }}</p>
+    <p v-if="modelError" class="notice error" role="status">{{ t('explore.modelError') }}</p>
     <div v-show="!error" class="panorama-stage">
       <div ref="host" class="scene-host" role="region" :aria-label="t('explore.tour')"
         @touchstart.passive="pinch" @touchmove.passive="pinch" @touchend.passive="pinch" @touchcancel.passive="pinch" />

@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { MathUtils } from 'three';
+import { attachRoomModel } from '../graphics/room-model.js';
 import ViewerFullscreen from './viewer-fullscreen.vue';
 import { createStage } from '../graphics/viewer-stage.js';
 import { buildRoom, updateCutaway } from '../graphics/room-scene.js';
@@ -11,6 +12,7 @@ import { interiorSpawn, isWalkable } from '../../domain/room-navigation.js';
 
 const props = defineProps({ sceneData: { type: Object, required: true } });
 const { t } = useI18n();
+const modelError = ref(false);
 const shell = ref(null), host = ref(null), error = ref(''), showWalls = ref(true);
 const mode = ref('orbit'), xrSupported = ref(false), xrBusy = ref(false), xrError = ref(false);
 const spawn = computed(() => validScene(props.sceneData) ? interiorSpawn(props.sceneData) : null);
@@ -103,6 +105,7 @@ onMounted(() => {
   try {
     stage = createStage(host.value, { onLost: () => { error.value = 'webgl'; } });
     walls = buildRoom(stage.scene, props.sceneData);
+    attachRoomModel(stage, props.sceneData, () => disposed).catch(() => { if (!disposed) modelError.value = true; });
     const room = props.sceneData.room, size = Math.max(room.widthM, room.lengthM);
     stage.camera.position.set(size * 1.15, size * 1.3, size * 1.35);
     stage.controls.target.set(0, room.heightM * .22, 0);
@@ -143,6 +146,7 @@ onBeforeUnmount(() => {
       <viewer-fullscreen :target="error || mode === 'xr' ? null : shell" />
     </div>
     <p v-if="error || xrError" role="alert" class="notice error">{{ t(error ? 'explore.' + error : 'explore.xrError') }}</p>
+    <p v-if="modelError" class="notice error" role="status">{{ t('explore.modelError') }}</p>
     <div v-show="!error" ref="host" class="scene-host" role="region" :aria-label="t('explore.room3d')" aria-describedby="scene-help"
       @keydown="keyboard" @pointerdown="startLook" @pointermove="dragLook" @pointerup="stopLook" @pointercancel="stopLook" @lostpointercapture="stopLook" />
     <div v-if="mode === 'walk' && !error" class="walk-controls" role="group" :aria-label="t('explore.walk')">
