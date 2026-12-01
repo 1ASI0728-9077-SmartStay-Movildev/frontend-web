@@ -5,6 +5,7 @@ import useIamStore from '../../../iam/application/iam.store.js';
 import { AccommodationsApi } from '../../infrastructure/accommodations-api.js';
 import { useRequest } from '../../../shared/application/use-request.js';
 import { useFormat } from '../../../shared/application/use-format.js';
+import RoomDesigner from '../components/room-designer.vue';
 import RequestState from '../../../shared/presentation/components/request-state.vue';
 
 const { t } = useI18n();
@@ -23,6 +24,7 @@ const showNoticeModal = ref(false);
 const noticeTitle = ref('');
 const noticeText = ref('');
 const showAmenitiesModal = ref(false);
+const designerRoomId = ref(null);
 
 const scoped = (items, isHotel = false) => {
   if (store.session?.role === 'admin') {
@@ -34,33 +36,9 @@ const scoped = (items, isHotel = false) => {
 const visibleHotels = computed(() => scoped(hotelsReq.data.value, true) || []);
 const visibleRooms = computed(() => scoped(roomsReq.data.value) || []);
 
-// Fallback hotels for visual mockup demonstration when API has no records
-const mockHotels = [
-  { id: 1, name: 'Hotel Central', location: 'Lima Centro', description: 'Hotel principal de la cadena en el centro financiero.', type: 'Hotel Ejecutivo' },
-  { id: 2, name: 'Hotel Norte', location: 'Arequipa', description: 'Ubicación estratégica cerca de la plaza central.', type: 'Boutique' },
-  { id: 3, name: 'Hotel Sur', location: 'Cusco', description: 'Alojamiento tradicional con estilo colonial.', type: 'Resort' }
-];
-
-const effectiveHotels = computed(() => {
-  if (visibleHotels.value && visibleHotels.value.length > 0) return visibleHotels.value;
-  return store.session?.role === 'admin' && store.session.hotelId
-    ? mockHotels.filter(h => h.id === store.session.hotelId)
-    : mockHotels;
-});
-
-// Rooms for the selected hotel
-const hotelRooms = computed(() => {
-  if (!selectedHotel.value) return [];
-  const fromApi = visibleRooms.value.filter(r => r.hotelId === selectedHotel.value.id);
-  if (fromApi.length > 0) return fromApi;
-
-  // Synthesize sample rooms if API has no records for this hotel
-  return [
-    { id: 101, roomTypeName: 'Suite Presidencial', description: 'Suite espaciosa con vista exterior.', price: 280, hotelId: selectedHotel.value.id, amenities: ['Wifi', 'Balcón', 'Aire acondicionado', 'Calefacción', 'Cocina', 'Sauna'] },
-    { id: 102, roomTypeName: 'Habitación Deluxe', description: 'Habitación doble con acabados modernos.', price: 190, hotelId: selectedHotel.value.id, amenities: ['Wifi', 'Aire acondicionado', 'Calefacción'] },
-    { id: 103, roomTypeName: 'Habitación Standard', description: 'Habitación individual confortable.', price: 120, hotelId: selectedHotel.value.id, amenities: ['Wifi', 'Calefacción'] }
-  ];
-});
+const effectiveHotels = visibleHotels;
+const hotelRooms = computed(() => selectedHotel.value
+  ? visibleRooms.value.filter(room => room.hotelId === selectedHotel.value.id) : []);
 
 // Select initial hotel when data loads
 watch(effectiveHotels, (list) => {
@@ -95,6 +73,8 @@ async function load() {
 }
 
 onMounted(load);
+
+watch(selectedRoom, () => { designerRoomId.value = null; });
 
 function selectHotel(hotel) {
   selectedHotel.value = hotel;
@@ -287,6 +267,13 @@ const availableAmenities = computed(() => optionsReq.data.value?.amenities || ['
         </div>
       </div>
     </div>
+
+    <section v-if="selectedRoom" class="card">
+      <button v-if="designerRoomId === null" type="button" class="secondary" @click="designerRoomId = selectedRoom.id">
+        {{ t('designer.open') }}
+      </button>
+      <room-designer v-else :key="designerRoomId" :room-id="designerRoomId" @close="designerRoomId = null" />
+    </section>
 
     <!-- Modales Informativos -->
     <div v-if="showNoticeModal" class="report-dialog-overlay" @click.self="showNoticeModal = false">

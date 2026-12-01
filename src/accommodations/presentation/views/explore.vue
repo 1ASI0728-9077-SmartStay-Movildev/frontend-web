@@ -18,7 +18,7 @@ const roomId = ref(route.params.roomId || ''), tab = ref('scene');
 const rooms = computed(() => catalog.data.value?.filter(room => room.hasVr || room.tourPath) || []);
 const selectedRoom = computed(() => catalog.data.value?.find(room => String(room.roomId) === String(route.params.roomId)));
 const hasScene = computed(() => selectedRoom.value?.hasVr !== false);
-const hasTour = computed(() => !selectedRoom.value || !!selectedRoom.value.tourPath);
+const hasTour = computed(() => !selectedRoom.value || !!(selectedRoom.value.tourPath || selectedRoom.value.hasVr));
 const sceneReady = computed(() => validScene(scene.data.value));
 const selectedId = computed(() => route.params.roomId);
 function choose() { if (roomId.value) router.push({ name: 'exploreRoom', params: { roomId: roomId.value } }); }
@@ -28,9 +28,9 @@ function loadTour() {
 }
 onMounted(async () => {
   await catalog.run(() => api.search({}));
-  if (!selectedId.value || tab.value === 'tour') return;
+  if (!selectedId.value) return;
   if (hasScene.value) scene.run(() => api.vr(selectedId.value));
-  else if (hasTour.value) loadTour();
+  else if (hasTour.value && tab.value !== 'tour') loadTour();
 });
 </script>
 <template>
@@ -65,7 +65,12 @@ onMounted(async () => {
         </div>
         <div v-else class="card showroom-stage">
           <request-state :loading="tour.loading.value" :error="tour.error.value" />
-          <panorama-viewer v-if="tour.data.value && !tour.error.value && !tour.loading.value" :tour="tour.data.value" />
+          <request-state v-if="tour.data.value?.source === 'rendered-layout' && !sceneReady"
+            :loading="scene.loading.value" :error="scene.error.value" />
+          <button v-if="tour.data.value?.source === 'rendered-layout' && scene.error.value" class="secondary"
+            @click="scene.run(() => api.vr(selectedId))">{{ t('common.refresh') }}</button>
+          <panorama-viewer v-if="tour.data.value && !tour.error.value && !tour.loading.value &&
+            (tour.data.value.source !== 'rendered-layout' || sceneReady)" :tour="tour.data.value" :scene-data="scene.data.value" />
           <button v-if="tour.error.value" class="secondary" @click="loadTour">{{ t('common.refresh') }}</button>
         </div>
         <room-offer v-if="selectedRoom" :room="selectedRoom" :show-explore="false" />
@@ -73,7 +78,7 @@ onMounted(async () => {
     </template>
     <div v-else class="cards">
       <router-link v-for="room in rooms" :key="room.roomId" :to="{ name: 'exploreRoom', params: { roomId: room.roomId } }" class="card nav-card">
-        <span class="tech-badge">{{ room.hasVr ? '3D' : '360°' }}</span><h2>{{ room.hotelName }}</h2><p>{{ room.roomTypeName }} · {{ room.district }}</p><span>{{ t('common.open') }} →</span>
+        <span class="tech-badge">{{ room.hasVr ? '3D / 360°' : '360°' }}</span><h2>{{ room.hotelName }}</h2><p>{{ room.roomTypeName }} · {{ room.district }}</p><span>{{ t('common.open') }} →</span>
       </router-link>
     </div>
   </section>

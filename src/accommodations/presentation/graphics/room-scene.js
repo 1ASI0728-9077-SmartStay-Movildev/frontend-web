@@ -206,12 +206,12 @@ export function buildRoom(scene, data) {
   return walls;
 }
 
-export function updateCutaway(walls, camera) {
+export function updateCutaway(walls, camera, interior = false) {
   for (const segment of walls.children) {
     const { x, y: z } = segment.userData.center;
     const towardCamera = (camera.position.x - x) * x + (camera.position.z - z) * z;
     const distance = Math.max(1, Math.hypot(x, z));
-    const reveal = THREE.MathUtils.smoothstep(towardCamera / distance, -.25, .4);
+    const reveal = interior ? 0 : THREE.MathUtils.smoothstep(towardCamera / distance, -.25, .4);
     const finish = segment.userData.finish;
     finish.opacity = THREE.MathUtils.lerp(.98, .05, reveal);
     finish.depthWrite = reveal < .1;
