@@ -156,10 +156,10 @@
     "generatedAt": "Generated at"
   },
   "concierge": {
-    "fallback": "Alternative catalog response: no AI recommendation was used for this result.",
-    "description": "Tell us what accommodation you need. AI helps you discover verified catalog options.",
+    "fallback": "Answer without AI: the server read your message with simple rules.",
+    "description": "Tell the assistant about your trip. It asks for anything missing and searches available rooms based on your answers.",
     "preferences": "Your stay",
-    "independent": "Each request uses these preferences. History is kept only while you remain on this screen.",
+    "independent": "The assistant remembers the conversation while you stay on this screen. SmartStay calculates prices and availability.",
     "conversation": "Conversation",
     "clear": "New conversation",
     "welcome": "Find your next stay",
@@ -170,18 +170,26 @@
       "explore": "I want to explore a room in 3D",
       "plan": "Help me plan my stay"
     },
-    "suggestion": "Choose your dates and budget, then ask for a room for your trip.",
+    "suggestion": "Write in your own words: destination, dates, how many guests and your budget. I'll ask for anything missing.",
     "you": "You",
-    "thinking": "Finding recommendations…",
+    "thinking": "The assistant is searching…",
     "failed": "We could not answer this message. You can recover it and send it again.",
     "recover": "Recover message",
-    "aiAssisted": "AI-assisted recommendation",
-    "placeholder": "For example: I need a quiet room for two people"
+    "aiAssisted": "AI agent answer",
+    "placeholder": "For example: something in Cusco for 2 from Dec 10 to 13, up to 400 dollars",
+    "understood": "What I understood",
+    "understoodEmpty": "No trip details yet. Tell me destination, dates and number of guests.",
+    "steps": "What the assistant did ({n})",
+    "maxNightly": "Max per night",
+    "bed": "Bed",
+    "area": "Minimum area",
+    "amenities": "Amenities"
   },
   "validation": {
     "stay": "Check-out must follow check-in and the stay must be 1?30 nights.",
     "card": "Complete the test details before sending.",
-    "concierge": "Check your message (1-500 characters), stay (1-30 nights), guests (1-10), and non-negative budget."
+    "concierge": "Check your message (1-500 characters), stay (1-30 nights), guests (1-10), and non-negative budget.",
+    "conciergeAgent": "Write a message of 1 to 1000 characters."
   },
   "statuses": {
     "PendingPayment": "Pending payment",

@@ -132,7 +132,7 @@ test('scoped requests discard late private data after disposal and prefer the la
 });
 
 import { wallPanels, validScene, panoramaUrl } from '../src/accommodations/domain/room-scene.js';
-import { conciergeRequest, validConciergeRequest, chatExchange } from '../src/concierge/domain/chat-message.js';
+import { conciergeRequest, validConciergeRequest, chatExchange, agentRequest, validAgentMessage, agentExchange } from '../src/concierge/domain/chat-message.js';
 
 test('test card input accepts separators and does not impose client-side Luhn rules', () => {
   assert.equal(normalizeCardNumber('4111-1111 1111-1111'), '4111111111111111');
@@ -186,4 +186,20 @@ test('chat requests are independent and each response preserves its own stay pre
   assert.equal(validConciergeRequest({...first,guests:1.5}),false);
   assert.equal(validConciergeRequest({...first,message:''}),false);
   assert.equal(validConciergeRequest({...first,budgetTotal:NaN}),false);
+});
+
+test('agent requests send the answered history and previous criteria, skipping failed turns', () => {
+  const exchanges = [
+    {message:'Cusco para 2',text:'¿Qué fechas?',pending:false,failed:false},
+    {message:'perdido',pending:false,failed:true},
+  ];
+  const body = agentRequest('  del 10 al 13 de diciembre ', exchanges, {district:'Cusco',guests:2});
+  assert.deepEqual(body.messages.map(m => m.role), ['user','assistant','user']);
+  assert.equal(body.messages[2].content, 'del 10 al 13 de diciembre');
+  assert.equal(body.criteria.district, 'Cusco');
+  assert.equal(validAgentMessage('   '), false);
+  assert.equal(validAgentMessage('x'.repeat(1001)), false);
+  const turn = agentExchange('hola', {assistantMessage:'Listo',offers:[{roomId:201}],criteria:{checkIn:'2026-12-10',checkOut:'2026-12-13'},steps:[{tool:'buscar_habitaciones',summary:'Buscó'}],fallbackUsed:false});
+  assert.deepEqual(turn.dates, {checkIn:'2026-12-10',checkOut:'2026-12-13'});
+  assert.equal(turn.steps.length, 1);
 });

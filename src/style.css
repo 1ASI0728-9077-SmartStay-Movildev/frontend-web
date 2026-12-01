@@ -440,6 +440,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .chat-offers .card { padding: 1rem; }
 .chat-composer { padding: 1rem 1.2rem; border-top: 1px solid var(--border); background: white; }
 .chat-composer textarea { min-height: 82px; }
+.agent-criteria { display: grid; grid-template-columns: auto 1fr; gap: .35rem .8rem; margin: .8rem 0; }
+.agent-criteria dt { color: #526775; font-size: .85rem; }
+.agent-criteria dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.agent-steps { margin-top: .6rem; font-size: .82rem; color: #526775; }
+.agent-steps summary { cursor: pointer; }
+.agent-steps ol { margin: .4rem 0 0; padding-left: 1.2rem; }
+.agent-steps li { margin-bottom: .25rem; }
 .composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .6rem; }
 @media (max-width: 1050px) { .chat-layout { grid-template-columns: 1fr; } .preferences { position: static; display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: .8rem; } .preferences h2, .preferences > small { grid-column: 1 / -1; } .preference-field { margin: 0; } }
 @media (max-width: 650px) { .viewer-toolbar { gap: .5rem; } .viewer-toolbar select { width: 100%; } .chat-thread { padding: .75rem; max-height: 60vh; } .chat-bubble { max-width: 100%; } .chat-panel > .heading { padding: .8rem; } .chat-composer { padding: .8rem; } .explore-page .inline-form select { min-width: 0; } }

@@ -156,10 +156,10 @@
     "generatedAt": "Fecha de generación"
   },
   "concierge": {
-    "fallback": "Respuesta alternativa del catálogo: no se utilizó una recomendación de IA para este resultado.",
-    "description": "Cuéntanos qué alojamiento buscas. La IA te ayuda a descubrir opciones verificadas del catálogo.",
+    "fallback": "Respuesta sin IA: el servidor interpretó tu mensaje con reglas simples.",
+    "description": "Cuéntale al asistente qué viaje tienes en mente. Te pregunta lo que falte y busca habitaciones disponibles según lo que respondas.",
     "preferences": "Tu estancia",
-    "independent": "Cada consulta usa estas preferencias. El historial se conserva solo mientras estás en esta pantalla.",
+    "independent": "El asistente recuerda la conversación mientras estés en esta pantalla. Precios y disponibilidad los calcula SmartStay.",
     "conversation": "Conversación",
     "clear": "Nueva conversación",
     "welcome": "Encuentra tu próxima estancia",
@@ -170,18 +170,26 @@
       "explore": "Quiero explorar una habitación en 3D",
       "plan": "Ayúdame a planificar mi estancia"
     },
-    "suggestion": "Elige tus fechas y presupuesto, y pregunta por una habitación para tu viaje.",
+    "suggestion": "Escribe con tus palabras: destino, fechas, cuántos son y tu presupuesto. Si falta algo, te lo pregunto.",
     "you": "Tú",
-    "thinking": "Buscando recomendaciones…",
+    "thinking": "El asistente está buscando…",
     "failed": "No pudimos responder a este mensaje. Puedes recuperarlo y volver a enviarlo.",
     "recover": "Recuperar mensaje",
-    "aiAssisted": "Recomendación asistida por IA",
-    "placeholder": "Por ejemplo: busco una habitación tranquila para dos personas"
+    "aiAssisted": "Respuesta del agente de IA",
+    "placeholder": "Por ejemplo: quiero algo en Cusco para 2 del 10 al 13 de diciembre, máximo 400 dólares",
+    "understood": "Lo que entendí",
+    "understoodEmpty": "Aún no tengo datos de tu viaje. Cuéntame destino, fechas y cuántos son.",
+    "steps": "Qué hizo el asistente ({n})",
+    "maxNightly": "Máx. por noche",
+    "bed": "Cama",
+    "area": "Área mínima",
+    "amenities": "Servicios"
   },
   "validation": {
     "stay": "La salida debe ser posterior a la entrada y la estancia debe ser de 1 a 30 noches.",
     "card": "Completa los datos de prueba antes de enviar.",
-    "concierge": "Revisa el mensaje (1–500 caracteres), la estancia (1–30 noches), los huéspedes (1–10) y el presupuesto no negativo."
+    "concierge": "Revisa el mensaje (1–500 caracteres), la estancia (1–30 noches), los huéspedes (1–10) y el presupuesto no negativo.",
+    "conciergeAgent": "Escribe un mensaje de 1 a 1000 caracteres."
   },
   "statuses": {
     "PendingPayment": "Pendiente de pago",

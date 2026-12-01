@@ -13,6 +13,39 @@ export function validConciergeRequest(body) {
     validStay(body.checkIn, body.checkOut) && Number.isInteger(body.guests) &&
     body.guests >= 1 && body.guests <= 10 && Number.isFinite(body.budgetTotal) && body.budgetTotal >= 0;
 }
+// ---- Agente conversacional (/concierge/chat) ----
+export const AGENT_MAX_LENGTH = 1000;
+const AGENT_MAX_TURNS = 20;
+
+// Builds the history the agent needs: answered turns only (failed ones are skipped), newest last.
+export function agentRequest(message, exchanges, criteria) {
+  const messages = [];
+  for (const turn of exchanges) {
+    if (turn.pending || turn.failed) continue;
+    messages.push({ role: 'user', content: turn.message });
+    if (turn.text) messages.push({ role: 'assistant', content: turn.text });
+  }
+  messages.push({ role: 'user', content: message.trim() });
+  return { messages: messages.slice(-AGENT_MAX_TURNS), criteria: criteria || null };
+}
+export function validAgentMessage(message) {
+  const text = (message || '').trim();
+  return text.length >= 1 && text.length <= AGENT_MAX_LENGTH;
+}
+export function agentExchange(message, response) {
+  const criteria = response.criteria || null;
+  const dates = criteria?.checkIn && criteria?.checkOut ? { checkIn: criteria.checkIn, checkOut: criteria.checkOut } : {};
+  return {
+    message,
+    text: response.assistantMessage,
+    offers: response.offers || [],
+    steps: response.steps || [],
+    fallbackUsed: !!response.fallbackUsed,
+    criteria,
+    dates,
+  };
+}
+
 export function chatExchange(body, response) {
   return {
     message: body.message,
